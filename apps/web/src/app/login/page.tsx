@@ -103,8 +103,10 @@ export default function LoginPage() {
       if (res.error) {
         setError(res.error.message || 'Invalid or expired code.');
       } else {
+        // Full page load, not router.push: useSession may still hold the cached
+        // "signed out" result, which makes AuthProvider bounce back to /login.
         // MEMBER role auto-redirects to /portal via auth-provider
-        router.push('/dashboard');
+        window.location.assign('/dashboard');
       }
     } catch (err: any) {
       setError(err.message || 'Something went wrong');
