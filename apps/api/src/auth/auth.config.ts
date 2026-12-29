@@ -8,6 +8,9 @@ const prisma = new PrismaClient();
 
 const isDemo = process.env.DEMO_MODE === 'true';
 const OTP_EXPIRES_MINUTES = 5;
+// Browsers drop Secure cookies on plain http:// (except localhost), which would
+// sign users straight back out. Only relax this when the API URL is http.
+const secureCookies = !process.env.BETTER_AUTH_URL?.startsWith('http://');
 
 /**
  * Resolve the tenant to attach to an OTP-created user. Only used on the public
@@ -60,10 +63,12 @@ export const auth = betterAuth({
     ...(process.env.CORS_ORIGIN ? [process.env.CORS_ORIGIN] : []),
   ],
   advanced: {
+    useSecureCookies: secureCookies,
     defaultCookieAttributes: {
-      sameSite: 'none',
-      secure: true,
-      partitioned: true,
+      // SameSite=None and Partitioned are only valid on Secure cookies.
+      sameSite: secureCookies ? 'none' : 'lax',
+      secure: secureCookies,
+      partitioned: secureCookies,
       // Share cookie across subdomains (your web + api hosts)
       // so <img src="/uploads/..."> requests on the web domain include the session.
       domain: process.env.AUTH_COOKIE_DOMAIN || undefined,
