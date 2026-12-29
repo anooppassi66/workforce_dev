@@ -15,7 +15,7 @@ export interface TenantBrand {
 }
 
 const DEFAULT_BRAND: TenantBrand = {
-  companyName: 'Zedtreeo Workforce',
+  companyName: 'KKEYDOS Workforce',
   accentColor: '#2563eb',
 };
 

@@ -116,7 +116,7 @@ async function bootstrap() {
   const enableDocs = config.get('ENABLE_DOCS', 'true') === 'true';
   if (enableDocs) {
     const swaggerConfig = new DocumentBuilder()
-      .setTitle('Zedtreeo Workforce API')
+      .setTitle('KKEYDOS Workforce API')
       .setDescription(
         'Multi-tenant HR & billing platform (Community Edition).\n\n' +
         '**Authentication:** All endpoints (except `/health` and `/auth`) require a Bearer token.\n\n' +
@@ -125,7 +125,7 @@ async function bootstrap() {
         '**Rate Limiting:** 60 requests/minute per IP (configurable per-route).',
       )
       .setVersion('1.0.0')
-      .setContact('Zedtreeo Workforce', 'https://zedtreeo.com', '')
+      .setContact('KKEYDOS Workforce', 'https://zedtreeo.com', '')
       .setLicense('AGPL-3.0', 'https://www.gnu.org/licenses/agpl-3.0.html')
       .addServer(`http://localhost:${config.get('PORT', config.get('API_PORT', 4000))}`, 'Local Development')
       .addBearerAuth(
@@ -166,7 +166,7 @@ async function bootstrap() {
     });
 
     SwaggerModule.setup('docs', app, document, {
-      customSiteTitle: 'Zedtreeo Workforce API',
+      customSiteTitle: 'KKEYDOS Workforce API',
       customCss: '.swagger-ui .topbar { display: none }',
       swaggerOptions: {
         persistAuthorization: true,

@@ -5,13 +5,13 @@ import './globals.css';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Zedtreeo Workforce Management',
-  description: 'Zedtreeo Workforce Management — HR, time tracking & billing',
-  applicationName: 'Zedtreeo',
+  title: 'KKEYDOS Workforce Management',
+  description: 'KKEYDOS Workforce Management — HR, time tracking & billing',
+  applicationName: 'KKEYDOS',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'Zedtreeo',
+    title: 'KKEYDOS',
   },
   icons: {
     apple: '/apple-touch-icon.png',

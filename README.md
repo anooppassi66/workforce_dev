@@ -1,9 +1,9 @@
-# Zedtreeo Workforce — Community Edition
+# KKEYDOS Workforce — Community Edition
 
 <!-- Badges (add once repo is live): AGPL-3.0 · CI · GitHub stars · Docker pulls -->
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](./LICENSE)
 
-The **free, open-source, self-hostable** edition of **Zedtreeo Workforce** — **workforce management software for SMEs, anywhere in the world.** Run your own people, attendance, leave, payroll, onboarding, and client-billing platform — and because it's your code, it's **fully customizable** to how your business works.
+The **free, open-source, self-hostable** edition of **KKEYDOS Workforce** — **workforce management software for SMEs, anywhere in the world.** Run your own people, attendance, leave, payroll, onboarding, and client-billing platform — and because it's your code, it's **fully customizable** to how your business works.
 
 > 💼 **Beyond self-host — a commercial (non-AGPL) license, hosting, or the full product?** → [support@zedtreeo.com](mailto:support@zedtreeo.com)
 > 🟢 **Live demo →** **https://demo.zedtreeo.io/login**
@@ -26,7 +26,7 @@ The **free, open-source, self-hostable** edition of **Zedtreeo Workforce** — *
 ### Community Edition vs the full product
 
 The Community Edition is the complete core you can self-host for free. Our internal
-Zedtreeo Workforce build has additional modules:
+KKEYDOS Workforce build has additional modules:
 
 | | Community (free, self-host) | Full product |
 |---|:---:|:---:|

@@ -128,11 +128,11 @@ export default function LoginPage() {
         <div className="mb-6 flex flex-col items-center">
           <div className="flex items-center gap-2.5">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-indigo-600 text-lg font-bold text-white shadow-md">
-              Z
+              K
             </div>
             <div className="leading-tight">
               <div className="text-lg font-bold text-content-primary">
-                Zedtreeo <span className="text-brand-600">Workforce Management</span>
+                KKEYDOS <span className="text-brand-600">Workforce Management</span>
               </div>
             </div>
           </div>

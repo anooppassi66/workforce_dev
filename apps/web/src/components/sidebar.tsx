@@ -234,7 +234,7 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
               <Globe size={16} className="text-white" />
             </div>
             <div>
-              <p className="text-sm font-bold text-content-primary leading-tight">Zedtreeo <span className="font-semibold text-content-secondary">Workforce</span></p>
+              <p className="text-sm font-bold text-content-primary leading-tight">KKEYDOS <span className="font-semibold text-content-secondary">Workforce</span></p>
               <p className="text-[10px] text-content-tertiary leading-none mt-0.5">
                 {showPortalNav ? 'Employee Portal' : 'Workforce Management'}
               </p>

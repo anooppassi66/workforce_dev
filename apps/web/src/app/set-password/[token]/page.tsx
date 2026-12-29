@@ -50,9 +50,9 @@ export default function SetPasswordPage() {
     <div className="min-h-screen flex items-center justify-center bg-surface-50 p-4">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-surface-200 p-8">
         <div className="flex items-center gap-2.5 mb-6">
-          <div className="h-9 w-9 rounded-lg bg-brand-600 flex items-center justify-center text-white font-bold">H</div>
+          <div className="h-9 w-9 rounded-lg bg-brand-600 flex items-center justify-center text-white font-bold">K</div>
           <div>
-            <p className="text-sm font-bold text-content-primary leading-none">Zedtreeo Workforce</p>
+            <p className="text-sm font-bold text-content-primary leading-none">KKEYDOS Workforce</p>
             <p className="text-[11px] text-content-tertiary leading-none mt-0.5">Set your password</p>
           </div>
         </div>

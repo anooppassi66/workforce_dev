@@ -112,7 +112,7 @@ export function AttendanceImportModal({
       title="Import Attendance from CSV"
       description={
         step === 'download'
-          ? 'Step 1 of 3 — Download the Zedtreeo template'
+          ? 'Step 1 of 3 — Download the KKEYDOS template'
           : step === 'upload'
           ? 'Step 2 of 3 — Upload your CSV (dry-run validation first)'
           : step === 'review'
@@ -159,7 +159,7 @@ export function AttendanceImportModal({
       {step === 'download' && (
         <div className="space-y-4">
           <p className="text-sm text-content-secondary">
-            The Zedtreeo template uses these columns:
+            The KKEYDOS template uses these columns:
             <code className="ml-1 px-1.5 py-0.5 bg-surface-100 rounded text-xs">
               employee_email, date, status, check_in, check_out, notes
             </code>

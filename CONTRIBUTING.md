@@ -1,4 +1,4 @@
-# Contributing to Zedtreeo Workforce CE
+# Contributing to KKEYDOS Workforce CE
 
 Thanks for your interest! Contributions are welcome.
 

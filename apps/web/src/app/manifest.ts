@@ -2,9 +2,9 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Zedtreeo Workforce Management',
-    short_name: 'Zedtreeo',
-    description: 'Zedtreeo Workforce Management — HR, time tracking & billing',
+    name: 'KKEYDOS Workforce Management',
+    short_name: 'KKEYDOS',
+    description: 'KKEYDOS Workforce Management — HR, time tracking & billing',
     start_url: '/',
     display: 'standalone',
     orientation: 'portrait',

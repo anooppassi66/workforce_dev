@@ -1,4 +1,4 @@
-# Distribution & Backlink Checklist — Zedtreeo Workforce CE
+# Distribution & Backlink Checklist — KKEYDOS Workforce CE
 
 Working tracker for launching the Community Edition and earning backlinks to **[zedtreeo.com](https://zedtreeo.com)**.
 Fill **Status** (`todo` / `submitted` / `live`), the **URL** once listed, and **Link** (`dofollow` / `nofollow`).

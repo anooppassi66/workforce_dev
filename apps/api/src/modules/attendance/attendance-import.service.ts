@@ -7,7 +7,7 @@ import { parse as parseCsv } from 'papaparse';
 import { z } from 'zod';
 import type { ImportRowError, ImportBatchResponse } from './dto/import-attendance.dto';
 
-/** Canonical Zedtreeo attendance CSV row schema */
+/** Canonical KKEYDOS attendance CSV row schema */
 const RowSchema = z.object({
   employee_email: z.string().email('Invalid email'),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be YYYY-MM-DD'),

@@ -80,9 +80,9 @@ export class AttendanceController {
 
   // ─────────── TASK #59 ADDITIONS ─────────────────────────────
 
-  /** Download canonical Zedtreeo CSV template */
+  /** Download canonical KKEYDOS CSV template */
   @Get('import/template')
-  @ApiOperation({ summary: 'Download Zedtreeo attendance CSV template' })
+  @ApiOperation({ summary: 'Download KKEYDOS attendance CSV template' })
   template(@Res() res: Response) {
     const csv = this.importService.getTemplate();
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');

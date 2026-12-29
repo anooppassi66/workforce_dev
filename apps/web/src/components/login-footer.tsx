@@ -33,7 +33,7 @@ export function LoginFooter() {
       </p>
 
       <p className="text-[11px] text-content-tertiary/70">
-        © {new Date().getFullYear()} Zedtreeo. All rights reserved.
+        © {new Date().getFullYear()} KKEYDOS. All rights reserved.
       </p>
     </footer>
   );

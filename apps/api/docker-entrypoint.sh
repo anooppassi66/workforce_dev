@@ -12,5 +12,5 @@ if [ "$SEED_DEMO" = "true" ]; then
 fi
 
 cd /app
-echo "==> Starting Zedtreeo Workforce API..."
+echo "==> Starting KKEYDOS Workforce API..."
 exec node apps/api/dist/main.js

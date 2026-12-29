@@ -92,7 +92,18 @@ export const auth = betterAuth({
           // layer (demo_readonly), so an admin demo user can VIEW everything but
           // cannot mutate anything. A fresh MEMBER would hit the employee portal
           // with no linked profile → empty. hrms is unaffected (isDemo=false there).
-          if (isDemo) data.role = 'ADMIN';
+          // Exception: an email that belongs to an employee gets the employee portal.
+          if (isDemo) {
+            const employee = await prisma.employee.findFirst({
+              where: {
+                tenantId: data.tenantId,
+                email: { equals: data.email, mode: 'insensitive' },
+                deletedAt: null,
+              },
+              select: { id: true },
+            });
+            data.role = employee ? 'MEMBER' : 'ADMIN';
+          }
           return { data };
         },
       },

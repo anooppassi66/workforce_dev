@@ -60,7 +60,7 @@ export async function sendLoginOtpEmail(
   const text = `Your sign-in code is ${otp}. It expires in ${expiresMinutes} minutes. If you didn't request it, ignore this email.`;
 
   await getTransporter().sendMail({
-    from: process.env.SMTP_FROM || 'Zedtreeo Workforce <no-reply@example.com>',
+    from: process.env.SMTP_FROM || 'KKEYDOS Workforce <no-reply@example.com>',
     to: email,
     subject,
     html,

@@ -42,7 +42,7 @@ export class EmailService {
   async send(payload: EmailPayload): Promise<void> {
     try {
       await this.transporter.sendMail({
-        from: process.env.SMTP_FROM_CONTACT || '"Zedtreeo Workforce" <contact@example.com>',
+        from: process.env.SMTP_FROM_CONTACT || '"KKEYDOS Workforce" <contact@example.com>',
         replyTo: process.env.SMTP_REPLYTO_CONTACT || 'contact@example.com',
         to: payload.to,
         subject: payload.subject,
@@ -439,7 +439,7 @@ export class EmailService {
     },
     brand?: Partial<TenantBrand>,
   ) {
-    const companyName = brand?.companyName || 'Zedtreeo Workforce';
+    const companyName = brand?.companyName || 'KKEYDOS Workforce';
 
     const body =
       heading(`Welcome to ${escapeHtml(companyName)}!`) +
