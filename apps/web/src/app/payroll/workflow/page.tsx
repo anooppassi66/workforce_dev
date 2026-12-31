@@ -543,7 +543,7 @@ export default function PayrollWorkflowPage() {
                           </Button>
                         )}
                         {activeRun.bankFileUrl && (
-                          <a href={`${API_BASE.replace('/api/v1', '')}${activeRun.bankFileUrl}`} target="_blank" rel="noopener noreferrer">
+                          <a href={`${API_BASE}/payroll/workflow/run/${activeRun.id}/bank-file/download`} target="_blank" rel="noopener noreferrer">
                             <Button variant="secondary" size="xs" icon={<Download />}>Download XLSX</Button>
                           </a>
                         )}

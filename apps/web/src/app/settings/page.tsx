@@ -177,7 +177,7 @@ export default function SettingsPage() {
 
   if (loading) return <DashboardLayout><PageSkeleton /></DashboardLayout>;
 
-  const roles = ['OWNER', 'ADMIN', 'MANAGER', 'MEMBER', 'VIEWER'];
+  const roles = [...(editingUser?.role === 'OWNER' ? ['OWNER'] : []), 'ADMIN', 'MANAGER', 'MEMBER', 'VIEWER'];
 
   const allTabs = [
     { key: 'company' as const, label: 'Company Info', icon: <Building2 className="h-4 w-4" /> },

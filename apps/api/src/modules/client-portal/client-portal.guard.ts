@@ -1,5 +1,6 @@
 import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common';
 import * as jwt from 'jsonwebtoken';
+import { isTenantActive, TENANT_DISABLED_MESSAGE } from '../../common/config/tenant-status';
 
 /**
  * Guard for client portal endpoints.
@@ -7,7 +8,7 @@ import * as jwt from 'jsonwebtoken';
  */
 @Injectable()
 export class ClientPortalGuard implements CanActivate {
-  canActivate(context: ExecutionContext): boolean {
+  async canActivate(context: ExecutionContext): Promise<boolean> {
     const req = context.switchToHttp().getRequest();
     const authHeader = req.headers.authorization;
     if (!authHeader?.startsWith('Bearer ')) {
@@ -24,6 +25,10 @@ export class ClientPortalGuard implements CanActivate {
 
       if (payload.type !== 'client-portal') {
         throw new UnauthorizedException('Invalid token type');
+      }
+
+      if (!(await isTenantActive(payload.tenantId))) {
+        throw new UnauthorizedException(TENANT_DISABLED_MESSAGE);
       }
 
       req.portalUser = {

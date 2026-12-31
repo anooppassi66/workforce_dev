@@ -2,6 +2,7 @@ import {
   Injectable, UnauthorizedException, NotFoundException, BadRequestException,
 } from '@nestjs/common';
 import { PrismaService } from '../../prisma';
+import { isTenantActive, TENANT_DISABLED_MESSAGE } from '../../common/config/tenant-status';
 import * as bcrypt from 'bcryptjs';
 import * as jwt from 'jsonwebtoken';
 import * as crypto from 'crypto';
@@ -61,6 +62,9 @@ export class ClientPortalService {
     }
     if (!user.client.portalEnabled || !user.client.isActive || user.client.deletedAt) {
       throw new UnauthorizedException('Portal access is not enabled for this account.');
+    }
+    if (!(await isTenantActive(user.tenantId))) {
+      throw new UnauthorizedException(TENANT_DISABLED_MESSAGE);
     }
 
     // Demo: accept a fixed code (no OTP email/write); issue the session token directly.

@@ -11,7 +11,7 @@ const publicPaths = ['/login', '/signup'];
 const isPublicOnboarding = (path: string) => /^\/onboarding\/[a-f0-9]{64}/.test(path);
 
 const adminRoutes = [
-  '/dashboard', '/employees', '/departments', '/clients', '/monitoring',
+  '/super-admin', '/dashboard', '/employees', '/departments', '/clients', '/monitoring',
   '/attendance', '/invoices', '/reports', '/documents',
   '/users', '/audit', '/payroll', '/knowledge-base', '/profile-changes', '/onboarding',
 ];

@@ -30,6 +30,7 @@ const adminNavItems: NavItem[] = [
       { label: 'Roles', href: '/users/roles', icon: <ShieldCheck size={16} />, group: 'Overview' },
     ],
   },
+  { label: 'Companies', href: '/super-admin', icon: <Globe size={18} />, group: 'Overview', minRole: 'OWNER' },
 
   { label: 'Employees', href: '/employees', icon: <Users size={18} />, group: 'People' },
   { label: 'Departments', href: '/departments', icon: <Building2 size={18} />, group: 'People' },

@@ -108,10 +108,13 @@ export function EmployeeForm({ mode, employeeId, initialData }: Props) {
       payload.reportingManagerId = form.reportingManagerId || null;
 
       if (mode === 'create') {
-        await apiFetch('/employees', {
+        const created = await apiFetch<{ portalAccessGranted: boolean }>('/employees', {
           method: 'POST',
           body: JSON.stringify({ ...payload, grantPortalAccess: form.grantPortalAccess }),
         });
+        if (form.grantPortalAccess && !created.portalAccessGranted) {
+          alert(`The employee was saved, but portal access could not be enabled. ${form.email} may already be used by another account.`);
+        }
       } else {
         await apiFetch(`/employees/${employeeId}`, {
           method: 'PATCH',

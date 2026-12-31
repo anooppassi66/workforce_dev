@@ -1,6 +1,6 @@
 import {
   Controller, Get, Post, Patch, Delete,
-  Body, Param, Query, UseGuards,
+  Body, Param, Query, Req, UseGuards,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiQuery, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
 import { UserRole } from '@prisma/client';
@@ -21,7 +21,7 @@ export class TenantsController {
   constructor(private readonly tenantsService: TenantsService) {}
 
   @Post()
-  @ApiOperation({ summary: 'Create a new tenant' })
+  @ApiOperation({ summary: 'Create a new tenant and its first admin' })
   @ApiResponse({ status: 201, description: 'Tenant created successfully' })
   @ApiResponse({ status: 400, description: 'Validation error' })
   create(@Body() dto: CreateTenantDto) {
@@ -59,16 +59,16 @@ export class TenantsController {
   @ApiResponse({ status: 200, description: 'Tenant updated successfully' })
   @ApiResponse({ status: 400, description: 'Validation error' })
   @ApiResponse({ status: 404, description: 'Not found' })
-  update(@Param('id') id: string, @Body() dto: UpdateTenantDto) {
-    return this.tenantsService.update(id, dto);
+  update(@Req() req: any, @Param('id') id: string, @Body() dto: UpdateTenantDto) {
+    return this.tenantsService.update(id, dto, req.tenantId);
   }
 
   @Delete(':id')
   @ApiOperation({ summary: 'Soft delete tenant' })
   @ApiResponse({ status: 200, description: 'Tenant soft-deleted successfully' })
   @ApiResponse({ status: 404, description: 'Not found' })
-  remove(@Param('id') id: string) {
-    return this.tenantsService.remove(id);
+  remove(@Req() req: any, @Param('id') id: string) {
+    return this.tenantsService.remove(id, req.tenantId);
   }
 
   @Post(':id/restore')

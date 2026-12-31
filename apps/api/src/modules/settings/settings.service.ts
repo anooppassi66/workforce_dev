@@ -2,6 +2,7 @@ import {
   Injectable, NotFoundException, ConflictException, ForbiddenException,
 } from '@nestjs/common';
 import { PrismaService } from '../../prisma';
+import { assertLoginEmailFree } from '../../common/utils/login-email';
 import { CacheService } from '../../common/cache';
 import { UpdateTenantSettingsDto } from './dto/update-tenant-settings.dto';
 import { InviteUserDto } from './dto/invite-user.dto';
@@ -68,6 +69,8 @@ export class SettingsService {
     });
     if (existing) throw new ConflictException('A user with this email already exists in this tenant');
 
+    await assertLoginEmailFree(this.prisma, dto.email);
+
     // Hash password
     const hashedPassword = await bcrypt.hash(dto.password, 10);
 
@@ -102,11 +105,20 @@ export class SettingsService {
     });
     if (!user) throw new NotFoundException('User not found');
 
+    // OWNER reaches every company, so no one can hand it out here.
+    if (dto.role === 'OWNER' && user.role !== 'OWNER') {
+      throw new ForbiddenException('OWNER role cannot be assigned');
+    }
+    if (user.role === 'OWNER' && userId !== currentUserId) {
+      throw new ForbiddenException('Cannot change an OWNER account');
+    }
+
     // Prevent self-demotion from OWNER
     if (userId === currentUserId && user.role === 'OWNER' && dto.role && dto.role !== 'OWNER') {
       throw new ForbiddenException('Cannot demote yourself from OWNER role');
     }
 
+    if (dto.isActive === false) await this.prisma.session.deleteMany({ where: { userId } });
     return this.prisma.user.update({
       where: { id: userId },
       data: {
@@ -129,7 +141,9 @@ export class SettingsService {
       where: { id: userId, tenantId, deletedAt: null },
     });
     if (!user) throw new NotFoundException('User not found');
+    if (user.role === 'OWNER') throw new ForbiddenException('Cannot change an OWNER account');
 
+    await this.prisma.session.deleteMany({ where: { userId } });
     return this.prisma.user.update({
       where: { id: userId },
       data: { isActive: false },

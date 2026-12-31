@@ -125,6 +125,7 @@ export class UsersService {
     if (targetUser.id === acting.id) {
       throw new BadRequestException('Cannot change your own module access');
     }
+    if (targetUser.role === UserRole.OWNER) throw new ForbiddenException('Cannot change an OWNER account');
     this.assertGrantWithin(acting, { role: targetUser.role, scopes: parseModuleScopes(rawScopes) });
 
     const scopes = rawScopes === null || rawScopes === undefined ? null : parseModuleScopes(rawScopes);
@@ -327,7 +328,9 @@ export class UsersService {
     });
     if (!targetUser) throw new NotFoundException('User not found');
     if (targetUser.id === actingUserId) throw new BadRequestException('Cannot deactivate your own account');
+    if (targetUser.role === UserRole.OWNER) throw new ForbiddenException('Cannot change an OWNER account');
 
+    if (!isActive) await this.prisma.session.deleteMany({ where: { userId } });
     return this.prisma.user.update({
       where: { id: userId },
       data: { isActive },

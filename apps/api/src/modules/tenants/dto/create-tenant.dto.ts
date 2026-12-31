@@ -1,4 +1,4 @@
-import { IsString, IsOptional, IsEnum, MinLength, MaxLength, Matches } from 'class-validator';
+import { IsEmail, IsString, IsOptional, IsEnum, MinLength, MaxLength, Matches } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Plan } from '@prisma/client';
 
@@ -15,6 +15,17 @@ export class CreateTenantDto {
   @MaxLength(100)
   @Matches(/^[a-z0-9-]+$/, { message: 'Slug must be lowercase alphanumeric with hyphens only' })
   slug: string;
+
+  @ApiProperty({ example: 'Jane Doe', description: "Name of the company's first admin" })
+  @IsString()
+  @MinLength(2)
+  @MaxLength(200)
+  adminName: string;
+
+  @ApiProperty({ example: 'jane@acme.com', description: "The first admin's sign-in email" })
+  @IsEmail()
+  @MaxLength(255)
+  adminEmail: string;
 
   @ApiPropertyOptional({ example: 'acme.hrms.app' })
   @IsOptional()

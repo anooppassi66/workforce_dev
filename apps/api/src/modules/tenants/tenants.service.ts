@@ -1,5 +1,6 @@
-import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../prisma';
+import { assertLoginEmailFree } from '../../common/utils/login-email';
 import { CreateTenantDto } from './dto/create-tenant.dto';
 import { UpdateTenantDto } from './dto/update-tenant.dto';
 
@@ -16,8 +17,15 @@ export class TenantsService {
       throw new ConflictException(`Tenant with slug "${dto.slug}" already exists`);
     }
 
+    const { adminName, adminEmail, ...tenant } = dto;
+    const email = adminEmail.trim().toLowerCase();
+    await assertLoginEmailFree(this.prisma, email);
+
     return this.prisma.tenant.create({
-      data: dto,
+      data: {
+        ...tenant,
+        users: { create: { email, name: adminName, role: 'ADMIN', emailVerified: true } },
+      },
     });
   }
 
@@ -45,6 +53,14 @@ export class TenantsService {
         skip,
         take: Math.min(limit, 100),
         orderBy: { createdAt: 'desc' },
+        include: {
+          _count: {
+            select: {
+              users: { where: { deletedAt: null } },
+              employees: { where: { deletedAt: null } },
+            },
+          },
+        },
       }),
       this.prisma.tenant.count({ where }),
     ]);
@@ -75,21 +91,38 @@ export class TenantsService {
     return tenant;
   }
 
-  async update(id: string, dto: UpdateTenantDto) {
+  async update(id: string, dto: UpdateTenantDto, actingTenantId: string) {
     await this.findOne(id); // ensure exists
-    return this.prisma.tenant.update({
+    if (dto.isActive === false) this.assertNotOwnTenant(id, actingTenantId);
+    const tenant = await this.prisma.tenant.update({
       where: { id },
       data: dto,
     });
+    if (dto.isActive === false) await this.signOutTenant(id);
+    return tenant;
   }
 
-  async remove(id: string) {
+  async remove(id: string, actingTenantId: string) {
     await this.findOne(id); // ensure exists
+    this.assertNotOwnTenant(id, actingTenantId);
     // Soft delete
-    return this.prisma.tenant.update({
+    const tenant = await this.prisma.tenant.update({
       where: { id },
       data: { deletedAt: new Date() },
     });
+    await this.signOutTenant(id);
+    return tenant;
+  }
+
+  private assertNotOwnTenant(id: string, actingTenantId: string) {
+    if (id === actingTenantId) {
+      throw new BadRequestException('You cannot disable your own company');
+    }
+  }
+
+  /** New sign-ins are refused by isTenantActive; this ends the current ones. */
+  private async signOutTenant(tenantId: string) {
+    await this.prisma.session.deleteMany({ where: { user: { tenantId } } });
   }
 
   async restore(id: string) {

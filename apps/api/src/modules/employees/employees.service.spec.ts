@@ -322,6 +322,17 @@ describe('EmployeesService', () => {
       expect(prisma.user.create).not.toHaveBeenCalled();
     });
 
+    it('should refuse an email that already has a login in another company', async () => {
+      prisma.employee.findFirst.mockResolvedValue(EMPLOYEE);
+      prisma.user.findFirst
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce({ id: 'other-company-user' });
+
+      await expect(service.grantPortalAccess(TENANT_A.id, EMPLOYEE.id)).rejects.toThrow(ConflictException);
+      expect(prisma.user.create).not.toHaveBeenCalled();
+    });
+
     it('should re-enable a previously revoked (soft-deleted) user without recreating it', async () => {
       prisma.employee.findFirst.mockResolvedValue(EMPLOYEE);
       // Revoked lookup returns a soft-deleted row → reactivate via update.

@@ -4,6 +4,7 @@ import {
 import { EmailService } from '../email/email.service';
 import { LetterGenerationService } from '../letters/services/letter-generation.service';
 import { PrismaService } from '../../prisma';
+import { assertLoginEmailFree } from '../../common/utils/login-email';
 import { EmployeeCodeService } from './employee-code.service';
 import { Prisma } from '@prisma/client';
 import { randomBytes, scrypt } from 'crypto';
@@ -234,7 +235,9 @@ export class OnboardingService {
 
     if (existingUser) {
       // Only touch the credential account if a password was actually provided.
-      if (hashedPassword) {
+      // Never for staff roles: an invite sent for an admin's email must not
+      // let its holder set that admin's password.
+      if (hashedPassword && existingUser.role === 'MEMBER') {
         const updated = await this.prisma.account.updateMany({
           where: { userId: existingUser.id, providerId: 'credential' },
           data: { password: hashedPassword },
@@ -251,6 +254,7 @@ export class OnboardingService {
         }
       }
     } else {
+      await assertLoginEmailFree(this.prisma, employee.email);
       await this.prisma.user.create({
         data: {
           tenantId: employee.tenantId,
@@ -640,6 +644,7 @@ export class OnboardingService {
       where: { tenantId: employee.tenantId, email: employee.email, deletedAt: null },
     });
     if (!user) throw new BadRequestException('No portal account found for this email');
+    if (user.role === 'OWNER') throw new BadRequestException('This account signs in with an email code');
 
     const hashedPassword = await this.hashPassword(dto.password);
     await this.prisma.account.updateMany({

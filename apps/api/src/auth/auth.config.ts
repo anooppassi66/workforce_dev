@@ -1,8 +1,10 @@
 import { betterAuth } from 'better-auth';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { emailOTP } from 'better-auth/plugins';
+import { APIError } from 'better-auth/api';
 import { PrismaClient } from '@prisma/client';
 import { sendLoginOtpEmail } from './otp-mailer';
+import { isTenantActive, TENANT_DISABLED_MESSAGE } from '../common/config/tenant-status';
 
 const prisma = new PrismaClient();
 
@@ -111,6 +113,20 @@ export const auth = betterAuth({
     session: {
       create: {
         before: async (session: any) => {
+          // (0) ACCOUNT GATE — no sign-in for a deactivated or removed user,
+          //     nor for anyone in a disabled company
+          const account = await prisma.user.findUnique({
+            where: { id: session.userId },
+            select: { tenantId: true, isActive: true, deletedAt: true },
+          });
+          if (account && (!account.isActive || account.deletedAt)) {
+            throw new APIError('FORBIDDEN', {
+              message: 'Your account is deactivated. Please contact your administrator.',
+            });
+          }
+          if (account && !(await isTenantActive(account.tenantId))) {
+            throw new APIError('FORBIDDEN', { message: TENANT_DISABLED_MESSAGE });
+          }
           // (1) DEMO MODE — clear other sessions for this user
           if (isDemo) {
             try {

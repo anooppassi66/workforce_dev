@@ -4,7 +4,7 @@ import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { AppModule } from './app.module';
-import { join } from 'path';
+import { join, posix } from 'path';
 import { LoggerService } from './common/logger';
 import { auth } from './auth/auth.config';
 import { fromNodeHeaders } from 'better-auth/node';
@@ -26,8 +26,8 @@ async function bootstrap() {
   // Replaces previous app.useStaticAssets(...) which had NO auth.
   // Rule: must have valid session/Bearer, and the path's first segment
   // (= tenantId) must match the requesting user's tenantId.
-  // Exception: '__letter-templates__' and 'payroll' are tenant-shared,
-  // require auth only (no tenant match).
+  // Exception: '__letter-templates__' is tenant-shared, requires auth only
+  // (no tenant match).
   // Auth gate runs BEFORE the static handler. If next() is called,
   // useStaticAssets below picks up the request; if we send a 401/403, we stop.
   app.use('/uploads', async (req: any, res: any, next: any) => {
@@ -61,14 +61,25 @@ async function bootstrap() {
       }
 
       // Verify path's tenant segment
-      const parts = (req.path || '').split('/').filter(Boolean);
+      // Decode and normalize like the static handler does, so an encoded path
+      // (e.g. <own-tenant>/..%2F<other-tenant>) can't slip past the checks.
+      const parts = posix.normalize(decodeURIComponent(req.path || '')).split('/').filter(Boolean);
       if (parts.length === 0) {
         return res.status(404).json({ statusCode: 404, error: 'Not Found' });
       }
 
       // System-wide assets — auth only, no tenant match
-      if (parts[0] === '__letter-templates__' || parts[0] === '__agent-builds__' || parts[0] === 'payroll') {
+      if (parts[0] === '__letter-templates__' || parts[0] === '__agent-builds__') {
         return next();
+      }
+
+      // Bank details of every employee: only via the ADMIN-only download endpoint
+      if (parts.includes('payroll')) {
+        return res.status(403).json({
+          statusCode: 403,
+          error: 'Forbidden',
+          message: 'Use the payroll download endpoint',
+        });
       }
 
       if (parts[0] !== userTenantId) {

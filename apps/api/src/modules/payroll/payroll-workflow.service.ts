@@ -667,14 +667,14 @@ export class PayrollWorkflowService {
 
     // Save to uploads directory
     const filename = `bank-transfer-${run.year}-${String(run.month).padStart(2, '0')}.xlsx`;
-    const uploadDir = path.join(process.cwd(), 'uploads', 'payroll');
+    const uploadDir = path.join(process.cwd(), 'uploads', tenantId, 'payroll');
     if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
     const filePath = path.join(uploadDir, filename);
 
     await workbook.xlsx.writeFile(filePath);
 
     // Update payroll run
-    const fileUrl = `/uploads/payroll/${filename}`;
+    const fileUrl = `/uploads/${tenantId}/payroll/${filename}`;
     await this.prisma.payrollRun.update({
       where: { id: payrollRunId },
       data: {

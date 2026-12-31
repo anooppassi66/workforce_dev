@@ -1,5 +1,6 @@
-import { Injectable, NotFoundException, BadRequestException, ConflictException } from '@nestjs/common';
+import { Injectable, NotFoundException, BadRequestException, ConflictException, ForbiddenException } from '@nestjs/common';
 import { PrismaService } from '../../prisma';
+import { assertLoginEmailFree } from '../../common/utils/login-email';
 import { CreateEmployeeDto } from './dto/create-employee.dto';
 import { UpdateEmployeeDto } from './dto/update-employee.dto';
 import { Prisma, EmployeeStatus } from '@prisma/client';
@@ -273,6 +274,7 @@ export class EmployeesService {
     if (existing) {
       return { user: existing, enabled: true, message: 'Portal access is already enabled.' };
     }
+    await assertLoginEmailFree(this.prisma, employee.email);
 
     const user = await this.prisma.user.create({
       data: {
@@ -297,6 +299,7 @@ export class EmployeesService {
       where: { tenantId, email: employee.email, deletedAt: null },
     });
     if (!user) return { enabled: false, message: 'Portal access is already disabled.' };
+    if (user.role === 'OWNER') throw new ForbiddenException('Cannot change an OWNER account');
 
     await this.prisma.session.deleteMany({ where: { userId: user.id } });
     await this.prisma.user.update({
