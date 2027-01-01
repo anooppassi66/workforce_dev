@@ -35,6 +35,7 @@ import { UsersModule } from './modules/users/users.module';
 import { OnboardingModule } from './modules/onboarding/onboarding.module';
 import { ShiftsModule } from './modules/shifts/shifts.module';
 import { ProfileChangesModule } from './modules/profile-changes/profile-changes.module';
+import { TimesheetsModule } from './modules/timesheets/timesheets.module';
 import { ExitModule } from './modules/exit/exit.module';
 import { CacheModule } from './common/cache';
 
@@ -77,6 +78,7 @@ import { CacheModule } from './common/cache';
     OnboardingModule,
     ShiftsModule,
     ExitModule,
+    TimesheetsModule,
   ],
   providers: [
     // Global rate limiter — 60 req/min per IP by default

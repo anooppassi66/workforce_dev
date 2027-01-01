@@ -73,12 +73,13 @@ async function bootstrap() {
         return next();
       }
 
-      // Bank details of every employee: only via the ADMIN-only download endpoint
-      if (parts.includes('payroll')) {
+      // Bank details and weekly timesheets: only via their own download
+      // endpoints, which check who is asking
+      if (parts.includes('payroll') || parts.includes('timesheets')) {
         return res.status(403).json({
           statusCode: 403,
           error: 'Forbidden',
-          message: 'Use the payroll download endpoint',
+          message: 'Use the download endpoint for this file',
         });
       }
 
@@ -164,6 +165,7 @@ async function bootstrap() {
       .addTag('Monitoring', 'Desktop agent activity tracking & tamper detection')
       .addTag('Notifications', 'In-app notification management')
       .addTag('Reports', 'Business intelligence & data exports')
+      .addTag('Timesheets', 'Weekly timesheets & status reports')
       .addTag('Audit', 'Audit trail & compliance logs')
       .addTag('Settings', 'Tenant settings & user management')
       .addTag('Employee Portal', 'Employee self-service portal endpoints')

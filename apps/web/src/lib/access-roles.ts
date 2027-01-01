@@ -37,6 +37,7 @@ export const MODULE_OPTIONS: { key: string; label: string }[] = [
   { key: 'leaves', label: 'Leaves' },
   { key: 'holidays', label: 'Holidays' },
   { key: 'profile-changes', label: 'Profile Changes' },
+  { key: 'timesheets', label: 'Timesheets' },
   { key: 'onboarding', label: 'Onboarding' },
   { key: 'payroll', label: 'Payroll & Pay Structure' },
   { key: 'appraisals', label: 'Appraisals' },

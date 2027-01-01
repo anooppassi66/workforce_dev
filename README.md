@@ -16,6 +16,7 @@ The **free, open-source, self-hostable** edition of **KKEYDOS Workforce** — **
 - 👥 **Employees, departments & org directory**
 - 🕘 **Attendance** — web clock-in/out & shifts
 - 🌴 **Leave management** & holiday calendar
+- 📝 **Weekly timesheets** & status reports with approval
 - 💰 **Payroll** — pay structures, runs, payslip PDFs
 - 📝 **Onboarding** — offer letters + e-signature upload
 - 🧾 **Clients & basic invoicing**

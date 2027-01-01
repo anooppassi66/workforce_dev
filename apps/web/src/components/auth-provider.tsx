@@ -13,7 +13,7 @@ const isPublicOnboarding = (path: string) => /^\/onboarding\/[a-f0-9]{64}/.test(
 const adminRoutes = [
   '/super-admin', '/dashboard', '/employees', '/departments', '/clients', '/monitoring',
   '/attendance', '/invoices', '/reports', '/documents',
-  '/users', '/audit', '/payroll', '/knowledge-base', '/profile-changes', '/onboarding',
+  '/users', '/audit', '/payroll', '/knowledge-base', '/profile-changes', '/onboarding', '/timesheets',
 ];
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {

@@ -51,7 +51,7 @@ const MODELS = [
   'tenantInvoiceSettings', 'billingEntity', 'accessProfile',
   'payHead', 'payStructureTemplate', 'payStructureComponent', 'payStructureAssignment',
   'appraisalCycle', 'appraisalSettings',
-  'attendanceImportBatch', 'letterTemplate', 'generatedLetter',
+  'attendanceImportBatch', 'letterTemplate', 'generatedLetter', 'weeklyTimesheet',
 ] as const;
 
 export type MockPrismaService = {

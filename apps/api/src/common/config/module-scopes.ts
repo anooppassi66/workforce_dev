@@ -67,7 +67,7 @@ export const KNOWN_MODULES: string[] = [
   'dashboard', 'users', 'employees', 'departments', 'attendance', 'shifts',
   'leaves', 'holidays', 'profile-changes', 'onboarding', 'payroll', 'appraisals',
   'it-declarations', 'tax-config', 'tax-forms', 'clients', 'assignments',
-  'invoices', 'client-portal', 'reports', 'letters', 'documents', 'mailbox',
+  'invoices', 'client-portal', 'reports', 'letters', 'documents', 'mailbox', 'timesheets',
   'monitoring', 'audit', 'settings', 'troubleshoot', 'agent', 'exit',
 ];
 
@@ -80,7 +80,7 @@ const ROLE_LEVEL: Record<string, number> = {
 const MODULE_MIN_ROLE: Record<string, number> = {
   users: 40, settings: 40, audit: 40, troubleshoot: 40, payroll: 40,
   mailbox: 40, 'tax-config': 40, onboarding: 40, 'profile-changes': 40,
-  exit: 40,
+  exit: 40, timesheets: 40,
   employees: 30, departments: 30, clients: 30, assignments: 30, invoices: 30,
   reports: 30, attendance: 30, documents: 30, monitoring: 30, shifts: 30,
   letters: 30, 'it-declarations': 30, 'tax-forms': 30, 'client-portal': 30,

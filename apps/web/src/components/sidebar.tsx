@@ -43,6 +43,7 @@ const adminNavItems: NavItem[] = [
   },
   { label: 'Leaves', href: '/leaves', icon: <TreePalm size={18} />, group: 'People' },
   { label: 'Profile Changes', href: '/profile-changes', icon: <ClipboardList size={18} />, group: 'People' },
+  { label: 'Timesheets', href: '/timesheets', icon: <FileText size={18} />, group: 'People', minRole: 'ADMIN' },
   { label: 'Onboarding', href: '/onboarding', icon: <UserPlus size={18} />, group: 'People' },
   { label: 'Exit / F&F', href: '/exit', icon: <LogOut size={18} />, group: 'People', minRole: 'ADMIN' },
   { label: 'Shifts', href: '/shifts', icon: <CalendarClock size={18} />, group: 'People' },
@@ -65,6 +66,7 @@ const adminNavItems: NavItem[] = [
 const portalNavItems: NavItem[] = [
   { label: 'Overview', href: '/portal', icon: <Home size={18} />, group: 'Portal' },
   { label: 'Attendance', href: '/portal/attendance', icon: <CalendarClock size={18} />, group: 'Portal' },
+  { label: 'Timesheets', href: '/portal/timesheets', icon: <FileText size={18} />, group: 'Portal' },
   { label: 'Leaves', href: '/portal/leaves', icon: <TreePalm size={18} />, group: 'Portal' },
   { label: 'Payslips', href: '/portal/payslips', icon: <FileText size={18} />, group: 'Portal' },
   { label: 'Assignments', href: '/portal/assignments', icon: <ClipboardList size={18} />, group: 'Portal' },
